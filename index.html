@@ -1,319 +1,273 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="elebusso.cv — ссылки">
-  <title>elebusso.cv</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌑</text></svg>">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тату-студия</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
 
-  <meta property="og:title" content="elebusso.cv">
-  <meta property="og:description" content="вот такая хуйня собачка">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://elebusso.cv">
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at 50% 20%, #2b1055 0%, #0d0221 60%, #000 100%);
+    font-family: 'Impact', 'Arial Black', sans-serif;
+    overflow: hidden;
+    position: relative;
+  }
 
-  <style>
-    /* ============ БАЗА ============ */
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+  /* Анимешные лучи на фоне */
+  body::before {
+    content: '';
+    position: absolute;
+    inset: -50%;
+    background: repeating-conic-gradient(
+      from 0deg,
+      rgba(255, 0, 128, 0.08) 0deg 10deg,
+      transparent 10deg 20deg
+    );
+    animation: spin 20s linear infinite;
+    pointer-events: none;
+  }
 
-    :root {
-      --bg: #000000;
-      --text: #e8e8ec;
-      --text-dim: #8a8a94;
-      --text-ghost: rgba(138, 138, 148, 0.30);
-      --accent: #6c8cff;
-      --border: rgba(255, 255, 255, 0.08);
-      --border-hover: rgba(108, 140, 255, 0.45);
-    }
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
 
-    html, body { min-height: 100%; }
+  /* Звёзды */
+  .stars {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(2px 2px at 10% 20%, #fff, transparent),
+      radial-gradient(2px 2px at 80% 30%, #ff6ec7, transparent),
+      radial-gradient(1px 1px at 30% 70%, #fff, transparent),
+      radial-gradient(2px 2px at 70% 80%, #6ec7ff, transparent),
+      radial-gradient(1px 1px at 50% 10%, #fff, transparent),
+      radial-gradient(2px 2px at 90% 60%, #ff6ec7, transparent);
+    opacity: 0.8;
+    animation: twinkle 3s ease-in-out infinite alternate;
+  }
 
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      min-height: 100dvh;
-      padding: 32px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
-      position: relative;
-      overflow-x: hidden;
-    }
+  @keyframes twinkle {
+    from { opacity: 0.4; }
+    to { opacity: 1; }
+  }
 
-    /* ============ ВИДЕО-ФОН ============ */
-    .bg-video {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      z-index: -3;
-      opacity: 0.6;
-      filter: saturate(1.05) contrast(1.02);
-      pointer-events: none;
-    }
+  .content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 20px;
+  }
 
-    /* Тёмный оверлей */
-    .bg-overlay {
-      position: fixed;
-      inset: 0;
-      background:
-        radial-gradient(circle at 50% 35%, rgba(0, 0, 0, 0.30), rgba(0, 0, 0, 0.72)),
-        linear-gradient(rgba(0,0,0,0.25), rgba(0,0,0,0.55));
-      z-index: -2;
-      pointer-events: none;
-    }
+  h1 {
+    font-size: clamp(2rem, 9vw, 6rem);
+    color: #fff;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    text-shadow:
+      0 0 10px #ff00aa,
+      0 0 20px #ff00aa,
+      0 0 40px #ff00aa,
+      0 0 80px #ff00aa;
+    animation: glow 1.5s ease-in-out infinite alternate;
+  }
 
-    /* ============ КОНТЕНТ ============ */
-    .wrap {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      max-width: 560px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 28px;
-    }
+  @keyframes glow {
+    from { text-shadow: 0 0 10px #ff00aa, 0 0 20px #ff00aa, 0 0 40px #ff00aa; }
+    to { text-shadow: 0 0 20px #ff6ec7, 0 0 40px #ff6ec7, 0 0 80px #ff6ec7, 0 0 120px #ff6ec7; }
+  }
 
-    /* Белый заголовок с постоянной белой светящейся обводкой */
-    .brand {
-      font-size: clamp(2rem, 6.5vw, 3.2rem);
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      text-decoration: none;
-      text-align: center;
-      color: #ffffff;
-      text-shadow:
-        0 0 6px rgba(255, 255, 255, 0.85),
-        0 0 14px rgba(255, 255, 255, 0.65),
-        0 0 28px rgba(255, 255, 255, 0.45),
-        0 0 52px rgba(255, 255, 255, 0.30);
-      animation: whiteGlow 3.2s ease-in-out infinite;
-    }
+  .subtitle {
+    margin-top: 10px;
+    font-size: clamp(0.8rem, 2.5vw, 1.2rem);
+    color: #6ec7ff;
+    letter-spacing: 3px;
+    text-shadow: 0 0 10px #6ec7ff;
+    font-family: 'Courier New', monospace;
+  }
 
-    @keyframes whiteGlow {
-      0%, 100% {
-        text-shadow:
-          0 0 6px rgba(255, 255, 255, 0.85),
-          0 0 14px rgba(255, 255, 255, 0.65),
-          0 0 28px rgba(255, 255, 255, 0.45),
-          0 0 52px rgba(255, 255, 255, 0.30);
-      }
-      50% {
-        text-shadow:
-          0 0 8px rgba(255, 255, 255, 0.95),
-          0 0 18px rgba(255, 255, 255, 0.75),
-          0 0 34px rgba(255, 255, 255, 0.55),
-          0 0 64px rgba(255, 255, 255, 0.38);
-      }
-    }
+  /* Тату-машинка */
+  .tattoo-scene {
+    position: relative;
+    margin-top: 30px;
+    width: min(90vw, 400px);
+    height: 260px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
 
-    .tagline {
-      font-size: 0.72rem;
-      color: var(--text-ghost);
-      letter-spacing: 0.04em;
-      text-align: center;
-      margin-top: -14px;
-      user-select: none;
-    }
+  .ink-cloud {
+    position: absolute;
+    bottom: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    height: 120px;
+    background: radial-gradient(circle, rgba(255, 0, 170, 0.5), transparent 70%);
+    filter: blur(8px);
+    animation: inkPulse 1s ease-in-out infinite alternate;
+  }
 
-    /* ============ КАРТОЧКИ ============ */
-    .links {
-      width: 100%;
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-    }
+  @keyframes inkPulse {
+    from { transform: translateX(-50%) scale(0.9); opacity: 0.5; }
+    to { transform: translateX(-50%) scale(1.15); opacity: 0.9; }
+  }
 
-    .card {
-      position: relative;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      padding: 16px 18px;
-      background: rgba(12, 12, 15, 0.72);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      text-decoration: none;
-      color: var(--text);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      transition:
-        transform 0.25s cubic-bezier(.2,.8,.2,1),
-        background 0.25s ease,
-        border-color 0.25s ease,
-        box-shadow 0.25s ease;
-      overflow: hidden;
-    }
+  .machine {
+    position: relative;
+    width: 220px;
+    height: 160px;
+    animation: shake 0.12s infinite;
+  }
 
-    .card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(120deg, rgba(108,140,255,0.08), rgba(160,100,255,0.06));
-      opacity: 0;
-      transition: opacity 0.25s ease;
-      pointer-events: none;
-    }
+  @keyframes shake {
+    0% { transform: translate(0, 0) rotate(-8deg); }
+    25% { transform: translate(-1px, 1px) rotate(-7deg); }
+    50% { transform: translate(1px, -1px) rotate(-9deg); }
+    75% { transform: translate(-1px, -1px) rotate(-7deg); }
+    100% { transform: translate(1px, 1px) rotate(-8deg); }
+  }
 
-    .card:hover,
-    .card:focus-visible {
-      transform: translateY(-3px);
-      background: rgba(18, 18, 23, 0.82);
-      border-color: var(--border-hover);
-      box-shadow: 0 10px 30px -12px rgba(108, 140, 255, 0.35);
-      outline: none;
-    }
+  /* Корпус машинки */
+  .machine-body {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90px;
+    height: 130px;
+    background: linear-gradient(160deg, #ff6ec7 0%, #c9184a 50%, #590d22 100%);
+    border-radius: 20px 20px 12px 12px;
+    border: 3px solid #fff;
+    box-shadow: 0 0 20px rgba(255, 110, 199, 0.8), inset 0 0 15px rgba(0,0,0,0.4);
+  }
 
-    .card:hover::before,
-    .card:focus-visible::before { opacity: 1; }
+  /* Блик на корпусе */
+  .machine-body::before {
+    content: '';
+    position: absolute;
+    top: 10px;
+    left: 12px;
+    width: 18px;
+    height: 60px;
+    background: rgba(255,255,255,0.35);
+    border-radius: 10px;
+    filter: blur(2px);
+  }
 
-    .card:active { transform: translateY(-1px); }
+  /* Держатель иглы */
+  .needle-holder {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 16px;
+    height: 55px;
+    background: linear-gradient(90deg, #888, #eee, #888);
+    border-radius: 4px;
+    border: 2px solid #fff;
+  }
 
-    .card-icon {
-      flex: none;
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      display: grid;
-      place-items: center;
-      background: rgba(255,255,255,0.04);
-      border: 1px solid var(--border);
-      transition: background 0.25s ease, border-color 0.25s ease, opacity 0.25s ease;
-    }
+  /* Игла */
+  .needle {
+    position: absolute;
+    bottom: -46px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 3px;
+    height: 46px;
+    background: linear-gradient(180deg, #fff, #6ec7ff);
+    box-shadow: 0 0 8px #6ec7ff, 0 0 15px #6ec7ff;
+    animation: needlePump 0.25s ease-in-out infinite alternate;
+  }
 
-    .card:hover .card-icon,
-    .card:focus-visible .card-icon {
-      background: rgba(108,140,255,0.14);
-      border-color: rgba(108,140,255,0.35);
-    }
+  @keyframes needlePump {
+    from { height: 46px; }
+    to { height: 40px; }
+  }
 
-    .card-icon svg {
-      width: 22px;
-      height: 22px;
-      display: block;
-    }
+  /* Капли/брызги */
+  .splatter {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 3px;
+    height: 3px;
+    background: #ff00aa;
+    border-radius: 50%;
+    box-shadow: 0 0 6px #ff00aa;
+    animation: splat 0.8s ease-out infinite;
+  }
 
-    .card-title {
-      font-size: 0.98rem;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      flex: 1;
-    }
+  @keyframes splat {
+    0% { transform: translate(-50%, 0) scale(1); opacity: 1; }
+    100% { transform: translate(calc(-50% + var(--dx, 0px)), -40px) scale(0.2); opacity: 0; }
+  }
 
-    .card-arrow {
-      flex: none;
-      color: var(--text-dim);
-      font-size: 1.1rem;
-      transition: transform 0.25s ease, color 0.25s ease;
-    }
+  /* Надпись на «коже» */
+  .skin-text {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 1.4rem;
+    color: #ff00aa;
+    letter-spacing: 6px;
+    text-shadow: 0 0 10px #ff00aa;
+    font-family: 'Impact', sans-serif;
+    opacity: 0.9;
+    z-index: 3;
+  }
 
-    .card:hover .card-arrow,
-    .card:focus-visible .card-arrow {
-      transform: translateX(4px);
-      color: var(--accent);
-    }
+  /* Подпись внизу */
+  .footnote {
+    margin-top: 10px;
+    font-size: clamp(0.7rem, 2vw, 0.9rem);
+    color: #ff6ec7;
+    letter-spacing: 2px;
+    text-shadow: 0 0 8px #ff6ec7;
+    font-family: 'Courier New', monospace;
+  }
 
-    /* ============ АДАПТИВ ============ */
-    @media (max-width: 720px) {
-      /* На мобильных: видео чуть левее правого края (на ~8%) */
-      .bg-video {
-        object-position: 92% center;
-        opacity: 0.55;
-      }
-    }
-
-    @media (max-width: 520px) {
-      body { padding: 24px 16px; }
-      .wrap { gap: 22px; }
-      .links { grid-template-columns: 1fr; gap: 12px; }
-      .card { padding: 15px 16px; }
-      .card-icon { width: 38px; height: 38px; opacity: 0.75; }
-      .card-title { font-size: 0.95rem; }
-    }
-
-    @media (max-height: 620px) {
-      body { padding: 20px 16px; }
-      .wrap { gap: 18px; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation: none !important;
-        transition: none !important;
-      }
-    }
-  </style>
+  @media (max-width: 480px) {
+    h1 { letter-spacing: 2px; }
+    .tattoo-scene { height: 220px; }
+    .machine { transform: scale(0.85); }
+  }
+</style>
 </head>
 <body>
+  <div class="stars"></div>
 
-  <video class="bg-video" autoplay muted loop playsinline aria-hidden="true">
-    <source src="/7277dabcd0bfb05317d979cf9c5efea7_720w.mp4" type="video/mp4">
-  </video>
+  <div class="content">
+    <h1>САНЕК ПИДОРАС</h1>
+    <p class="subtitle">тату-студия «Вич» работает 24/7</p>
 
-  <div class="bg-overlay" aria-hidden="true"></div>
+    <div class="tattoo-scene">
+      <div class="ink-cloud"></div>
 
-  <main class="wrap">
+      <div class="machine">
+        <div class="machine-body"></div>
+        <div class="needle-holder"></div>
+        <div class="needle"></div>
+        <span class="splatter" style="--dx:-20px; animation-delay:0s"></span>
+        <span class="splatter" style="--dx:20px; animation-delay:0.2s"></span>
+        <span class="splatter" style="--dx:-10px; animation-delay:0.4s"></span>
+        <span class="splatter" style="--dx:12px; animation-delay:0.6s"></span>
+      </div>
 
-    <a class="brand" href="/" aria-label="elebusso.cv">elebusso.cv</a>
+      <div class="skin-text">ВИЧ</div>
+    </div>
 
-    <p class="tagline">вот такая хуйня собачка</p>
-
-    <nav class="links" aria-label="Ссылки">
-
-      <a class="card" href="https://t.me/elebusso" target="_blank" rel="noopener noreferrer">
-        <span class="card-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="currentColor">
-            <path d="M21.95 4.27a.75.75 0 0 0-.79-.13L2.7 11.3a.75.75 0 0 0 .05 1.41l4.9 1.62 1.87 5.6a.75.75 0 0 0 1.25.33l2.64-2.42 4.57 3.35a.75.75 0 0 0 1.18-.45l3.3-15.7a.75.75 0 0 0-.51-.77ZM9.6 14.2l-.36 3.3-1.2-3.6 9.1-6.65-7.54 6.95Z"/>
-          </svg>
-        </span>
-        <span class="card-title">Telegram</span>
-        <span class="card-arrow" aria-hidden="true">→</span>
-      </a>
-
-      <a class="card" href="https://t.me/+IhxKSUjlsbk1Y2Uy" target="_blank" rel="noopener noreferrer">
-        <span class="card-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="currentColor">
-            <path d="M21.95 4.27a.75.75 0 0 0-.79-.13L2.7 11.3a.75.75 0 0 0 .05 1.41l4.9 1.62 1.87 5.6a.75.75 0 0 0 1.25.33l2.64-2.42 4.57 3.35a.75.75 0 0 0 1.18-.45l3.3-15.7a.75.75 0 0 0-.51-.77ZM9.6 14.2l-.36 3.3-1.2-3.6 9.1-6.65-7.54 6.95Z"/>
-          </svg>
-        </span>
-        <span class="card-title">Telegram-канал</span>
-        <span class="card-arrow" aria-hidden="true">→</span>
-      </a>
-
-      <a class="card" href="https://rebrnapp.ru/u/1a749c80-9f1a-4a0f-bdf9-a9fd2c9f52d9" target="_blank" rel="noopener noreferrer">
-        <span class="card-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M7 19V5h6a4 4 0 0 1 0 8H7"/>
-            <path d="M13 13l5 6"/>
-          </svg>
-        </span>
-        <span class="card-title">REBRN</span>
-        <span class="card-arrow" aria-hidden="true">→</span>
-      </a>
-
-      <a class="card" href="https://www.tiktok.com/@erebusso" target="_blank" rel="noopener noreferrer">
-        <span class="card-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="currentColor">
-            <path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 1 1-2.59-2.59c.27 0 .53.04.78.12V9.77a5.76 5.76 0 0 0-.78-.05 5.66 5.66 0 1 0 5.66 5.66V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3a4.29 4.29 0 0 1-3.22-1.48Z"/>
-          </svg>
-        </span>
-        <span class="card-title">TikTok</span>
-        <span class="card-arrow" aria-hidden="true">→</span>
-      </a>
-
-    </nav>
-
-  </main>
-
+    <p class="footnote">*рофл, не воспринимай всерьёз</p>
+  </div>
 </body>
 </html>
