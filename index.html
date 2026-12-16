@@ -69,22 +69,6 @@
       pointer-events: none;
     }
 
-    /* Сетка — ТОЛЬКО НА МОБИЛЬНЫХ */
-    body::after {
-      content: "";
-      position: fixed;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
-      background-size: 48px 48px;
-      mask-image: radial-gradient(circle at center, black 30%, transparent 80%);
-      -webkit-mask-image: radial-gradient(circle at center, black 30%, transparent 80%);
-      pointer-events: none;
-      z-index: -1;
-      display: none;
-    }
-
     /* ============ КОНТЕНТ ============ */
     .wrap {
       position: relative;
@@ -241,9 +225,7 @@
 
     /* ============ АДАПТИВ ============ */
     @media (max-width: 720px) {
-      /* На мобильных: сетка + видео чуть левее правого края (на ~8%) */
-      body::after { display: block; }
-
+      /* На мобильных: видео чуть левее правого края (на ~8%) */
       .bg-video {
         object-position: 92% center;
         opacity: 0.55;
